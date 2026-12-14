@@ -1,6 +1,9 @@
 # CockTail Royale - React App featuring Axios and React Router
 ### > For V School // Full Stack JavaScript // January 2019 Cohort
 
+> **There's a new version!** Cocktail Royale is now [Mix What You Have](https://mixwhatyouhave.com): tell it which bottles you have, and it finds the cocktails you can make.
+> This folder keeps the original V School app, and its demo shows first-time visitors a notice about the new site.
+
 The original Cocktail Royale, using drinks from [TheCocktailDB](https://www.thecocktaildb.com/). Same look as 2019, with the tools underneath updated in 2026.
 
 #### Live Site:
