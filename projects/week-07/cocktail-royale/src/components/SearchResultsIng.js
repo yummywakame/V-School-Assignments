@@ -15,6 +15,13 @@ class SearchResultsIng extends Component {
         document.title = 'Search Results | Cocktail Royale'
     }
 
+    componentDidUpdate(prevProps) {
+        // a new search, or back and forward between two searches
+        if (prevProps.match.params._id !== this.props.match.params._id) {
+            this.props.setSearchType("ingredients", this.props.match.params._id)
+        }
+    }
+
     render() {
         const list = this.props.cocktailsByIngList
         let body
@@ -22,7 +29,7 @@ class SearchResultsIng extends Component {
         if (list === null || list === undefined) {
             body = (
                 <div className="search-results-loading" role="status" aria-live="polite">
-                    Searching…
+                    {this.props.errMsg || 'Searching…'}
                 </div>
             )
         } else if (list.length === 0) {
@@ -37,7 +44,6 @@ class SearchResultsIng extends Component {
                         <Link
                             className="pink-text"
                             to="/cocktail/roulette"
-                            onClick={() => this.props.getRandomCocktailDetails()}
                         >
                             <span className="material-symbols-outlined">toys_fan</span>
                             ROULETTE

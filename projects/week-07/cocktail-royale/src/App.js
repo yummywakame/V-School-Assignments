@@ -30,55 +30,17 @@ class App extends Component {
             nameActiveIndex: -1,
             showNameSuggestions: false
         }
-        this._nameLoadAttempts = 0
     }
 
-    getCocktailNamesUrl = () => {
-        const fromEnv = typeof import.meta !== "undefined" && import.meta.env && import.meta.env.VITE_COCKTAIL_NAMES_URL
-        const trimmed = String(fromEnv || "").trim()
-        if (trimmed) return trimmed
-
-        const isDev = Boolean(typeof import.meta !== "undefined" && import.meta.env && import.meta.env.DEV)
-        if (isDev) return "/api/cocktail-names"
-
-        const baseUrl = (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.BASE_URL) || "/"
-        return `${baseUrl}data/cocktail-names.json`
-    }
-
+    // Made by scripts/refresh-cocktail-names.js
     loadCocktailNames = () => {
-        const url = this.getCocktailNamesUrl()
-        fetch(url)
+        fetch(`${import.meta.env.BASE_URL}data/cocktail-names.json`)
             .then((res) => {
                 if (!res.ok) throw new Error(String(res.status))
                 return res.json()
             })
-            .then((data) => {
-                if (data && data.building) {
-                    if (this._nameLoadAttempts < 40) {
-                        this._nameLoadAttempts += 1
-                        setTimeout(() => this.loadCocktailNames(), 2000)
-                    } else {
-                        this._nameLoadAttempts = 0
-                        this.setState({
-                            cocktailNamesList: [],
-                            cocktailNamesReady: true
-                        })
-                    }
-                    return
-                }
-                this._nameLoadAttempts = 0
-                const names = Array.isArray(data.names) ? data.names : []
-                this.setState({
-                    cocktailNamesList: names,
-                    cocktailNamesReady: true
-                })
-            })
-            .catch(() => {
-                this.setState({
-                    cocktailNamesList: [],
-                    cocktailNamesReady: true
-                })
-            })
+            .then((data) => this.setState({ cocktailNamesList: data.names, cocktailNamesReady: true }))
+            .catch(() => this.setState({ cocktailNamesReady: true }))
     }
 
     scheduleCocktailNamesLoad = () => {
@@ -93,7 +55,7 @@ class App extends Component {
     componentDidMount() {
         // get only the data for components specified in componentList
         this.props.getListData()
-        // Defer name list fetch so first paint / welcome splash are not blocked by a long cold-cache build (dev proxy + server).
+        // The name list is only for autocomplete, so it waits until the page is idle
         this.scheduleCocktailNamesLoad()
 
         // show welcome message div for 3 seconds
@@ -131,8 +93,7 @@ class App extends Component {
         const ingredientQuery = this.normalizeIngredientForApi(ingredientValue)
         if (!ingredientQuery) return
 
-        this.props.setSearchType("ingredients", ingredientQuery)
-        this.props.history.push(`/results/ingredients/${ingredientQuery}`)
+        this.props.history.push(`/results/ingredients/${encodeURIComponent(ingredientQuery)}`)
         this.setState({
             searchIngredients: '',
             ingredientActiveIndex: -1,
@@ -216,7 +177,6 @@ class App extends Component {
         const q = String(value || "").trim()
         if (!q) return
 
-        this.props.setSearchType("string", q)
         this.props.history.push(`/results/cocktails/${encodeURIComponent(q)}`)
         this.setState({
             searchString: "",
