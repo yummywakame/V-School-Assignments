@@ -8,6 +8,7 @@ import CardProvider from './context/CardProvider.jsx'
 import ReadingProvider from './context/ReadingProvider.jsx'
 import './styles/main.css'
 import './styles/burger-menu.css'
+import './styles/new-site-notice.css'
 
 const container = document.getElementById('root')
 const root = createRoot(container)

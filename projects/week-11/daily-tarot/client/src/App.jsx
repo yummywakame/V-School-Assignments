@@ -11,6 +11,7 @@ import NotFound from './components/pages/NotFound.jsx'
 import Nav from './components/Nav.jsx'
 import NavInfo from './components/NavInfo.jsx'
 import ErrorBoundary from './shared/ErrorBoundary.jsx'
+import NewSiteNotice from './components/NewSiteNotice.jsx'
 
 const App = (props) => {
   const { user, token, logout } = props
@@ -23,6 +24,8 @@ const App = (props) => {
 
   return (
     <div id="outer-container">
+
+      <NewSiteNotice />
 
       <NavInfo token={token} routeLink={location.pathname} />
 
