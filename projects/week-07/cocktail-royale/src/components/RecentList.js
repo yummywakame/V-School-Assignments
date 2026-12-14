@@ -22,6 +22,7 @@ class RecentList extends Component {
                 <h1 className="glow">Latest Cocktails</h1>
                 <div id="drink-list" className="row">
                     <SearchDrinkList items={recentDrinks} drinkThumbProps={this.props} />
+                    <p className="center-align">{this.props.errMsg}</p>
                 </div>
             </main>
         )

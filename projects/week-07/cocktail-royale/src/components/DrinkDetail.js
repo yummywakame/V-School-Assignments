@@ -10,30 +10,35 @@ class DrinkDetail extends Component {
 
     componentDidMount() {
         window.scrollTo(0, 0)
-        this.props.getCocktailDetails(this.props.match.params._id)
-        document.title = 'Cocktail Details | Cocktail Royale'
+        // Already loaded when it was opened from a list or the roulette
+        if (!this.drink()) this.props.getCocktailDetails(this.props.match.params._id)
+        this.setTitle()
     }
 
     componentDidUpdate(prevProps) {
-        const hadDrink = prevProps.cocktailDetail && prevProps.cocktailDetail.length
-        const hasDrink = this.props.cocktailDetail && this.props.cocktailDetail.length
-        if (!hadDrink && hasDrink) {
-            document.title = `${this.props.cocktailDetail[0].strDrink} Recipe | Cocktail Royale`
+        const { _id } = this.props.match.params
+        // Back and forward between two drinks
+        if (prevProps.match.params._id !== _id && !this.drink()) {
+            this.props.getCocktailDetails(_id)
         }
+        this.setTitle()
+    }
+
+    // The drink for this address, or nothing while it is still loading
+    drink = () => this.props.cocktailDetail.find(item => item.idDrink === this.props.match.params._id)
+
+    setTitle = () => {
+        const drink = this.drink()
+        document.title = `${drink ? drink.strDrink + ' Recipe' : 'Cocktail Details'} | Cocktail Royale`
     }
 
     render() {
-        // console.log("DrinkDetails Props:")
-        // console.log(this.props)
-
-        const selectedDrink = (this.props.cocktailDetail && this.props.cocktailDetail.length)
-            ? this.props.cocktailDetail[0]
-            : null
+        const selectedDrink = this.drink()
 
         if (!selectedDrink) {
             return (
                 <main className="container">
-                    <h1 className="glow">Loading Cocktail...</h1>
+                    <h1 className="glow">{this.props.errMsg || 'Loading Cocktail...'}</h1>
                 </main>
             )
         }
@@ -87,26 +92,24 @@ class DrinkDetail extends Component {
         const imageSrcIsUrl = /^https?:\/\//i.test(imageSrc)
         const showImageCredit = Boolean(imageAttr || imageSrc || imageCcYes)
 
-        let ingredientArr = [
+        const ingredientArr = [
             strIngredient1, strIngredient2, strIngredient3, strIngredient4, strIngredient5,
             strIngredient6, strIngredient7, strIngredient8, strIngredient9, strIngredient10,
             strIngredient11, strIngredient12, strIngredient13, strIngredient14, strIngredient15
         ]
-        ingredientArr = ingredientArr.filter(Boolean)
-        
-        let measureArray = [
+
+        const measureArray = [
             strMeasure1, strMeasure2, strMeasure3, strMeasure4, strMeasure5,
             strMeasure6, strMeasure7, strMeasure8, strMeasure9, strMeasure10,
             strMeasure11, strMeasure12, strMeasure13, strMeasure14, strMeasure15
         ]
-        measureArray = measureArray.filter(Boolean)
-        
-        let combinedIngredientsArr = ingredientArr.map((current, i) => 
+
+        const combinedIngredientsArr = ingredientArr.map((current, i) => 
             ({
                 description: (((measureArray[i]) ? (measureArray[i] + ' ') : '') + current),
-                image: ((current) ? 'http://www.thecocktaildb.com/images/ingredients/' + current.split(' ').join('%20') + "-medium.png" : "")
+                image: ((current) ? 'https://www.thecocktaildb.com/images/ingredients/' + encodeURIComponent(current) + "-medium.png" : "")
             })
-        )
+        ).filter((item, i) => ingredientArr[i])
         
         return (
 

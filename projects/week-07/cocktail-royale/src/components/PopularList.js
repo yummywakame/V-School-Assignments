@@ -26,6 +26,7 @@ class PopularList extends Component {
                 <h1 className="glow">Popular Cocktails</h1>
                 <div id="drink-list" className="row">
                     <SearchDrinkList items={popularDrinks} drinkThumbProps={this.props} />
+                    <p className="center-align">{this.props.errMsg}</p>
                 </div>
             </main>
         )

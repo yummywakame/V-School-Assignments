@@ -1,40 +1,31 @@
 {
   "name": "cocktail-royale",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "dependencies": {
-    "axios": "^1.20.0",
+    "axios": "^1.18.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^5.3.4"
   },
   "scripts": {
     "start": "vite",
-    "dev": "concurrently -k \"vite\" \"node server/index.js\"",
-    "server": "node server/index.js",
-    "refresh-cocktail-names": "node server/index.js --refresh",
-    "prepare-static-cache": "node scripts/build-static-cocktail-cache.js",
     "build": "vite build",
-    "build:vschool-demo": "npm run refresh-cocktail-names && npm run prepare-static-cache && vite build --base=/demos/cocktail-royale-vschool/",
-    "preview": "vite preview",
-    "deploy": "npm run build && surge dist"
+    "build:demo": "vite build --base=/demos/cocktail-royale-vschool/",
+    "refresh-names": "node scripts/refresh-cocktail-names.js",
+    "preview": "php -S 127.0.0.1:8090 -t dist server-router.php"
   },
   "devDependencies": {
     "@vitejs/plugin-react-swc": "^4.1.0",
-    "concurrently": "^9.2.1",
-    "vite": "^7.3.7"
-  },
-  "overrides": {
-    "shell-quote": "^1.12.0",
-    "esbuild": "^0.28.1"
-  },
-  "eslintConfig": {
-    "extends": "react-app"
+    "vite": "^7.1.12"
   },
   "browserslist": [
     ">0.2%",
     "not dead",
     "not ie <= 11",
     "not op_mini all"
-  ]
+  ],
+  "overrides": {
+    "esbuild": "^0.28.1"
+  }
 }

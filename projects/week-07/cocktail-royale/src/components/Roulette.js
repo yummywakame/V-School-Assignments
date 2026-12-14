@@ -22,6 +22,7 @@ class Roulette extends Component {
         this._isMounted = true
         window.scrollTo(0, 0)
         this.spinBeganAt = Date.now()
+        this.props.getRandomCocktailDetails()
     }
 
     componentWillUnmount() {
@@ -42,7 +43,8 @@ class Roulette extends Component {
         const id = this.props.cocktailDetail?.[0]?.idDrink
         if (!id) return
         this.navigated = true
-        this.props.history.push(`/cocktail/${id}`)
+        // replace, so the back button does not land here and spin again
+        this.props.history.replace(`/cocktail/${id}`)
     }
 
     beginFade = () => {
@@ -118,9 +120,9 @@ class Roulette extends Component {
                     <h1 className="glow">Roulette</h1>
                     {showTagline && (
                         <p className="roulette-loading" role="status" aria-live="polite">
-                            {hasDrink
+                            {this.props.errMsg || (hasDrink
                                 ? 'Mixing your drink…'
-                                : 'Spinning up your next cocktail…'}
+                                : 'Spinning up your next cocktail…')}
                         </p>
                     )}
                 </div>

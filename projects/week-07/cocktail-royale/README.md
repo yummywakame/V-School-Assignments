@@ -1,170 +1,52 @@
-# Cocktail Royale v2
+# CockTail Royale - React App featuring Axios and React Router
+### > For V School // Full Stack JavaScript // January 2019 Cohort
 
-Modernized V School project (originally January 2019 cohort). Preserves the original look and behavior while updating the stack for current Node tooling and dependency security.
+The original Cocktail Royale, using drinks from [TheCocktailDB](https://www.thecocktaildb.com/). Same look as 2019, with the tools underneath updated in 2026.
 
-Data comes from [TheCocktailDB API](https://www.thecocktaildb.com/) via axios. This is the **assignment-era** app — separate from **Cocktail Royale v3** (`cocktail-royale-v3`), which uses its own MySQL database and Express API at `/demos/cocktail-royale/`.
+#### Live Site:
+- [Cocktail Royale](https://yummy-wakame.com/demos/cocktail-royale-vschool/)
 
-## Tech stack
-
-- React 18
-- React Router 5
-- Axios
-- Vite (replaces legacy Create React App tooling)
-
-## Live site
-
-- [Cocktail Royale v2 (V School demo)](https://yummy-wakame.com/demos/cocktail-royale-vschool/)
-- Server path: `/home/yummywak/public_html/demos/cocktail-royale-vschool/`
-
-Production is **static hosting only** (Apache serves files from `dist/`). There is no Node or Vite process on the server — upload a fresh build and you are done. No cPanel Node restart required.
-
-## Features
-
+#### Features:
 - Theme chooser
 - Fully responsive on any device
 - Discover cocktails by ingredient
+- Autocomplete on both the ingredient and the cocktail name search
 - Cocktail Roulette randomly selects a cocktail for you
-- Non-alcoholic cocktail options
+- Non-Alcoholic cocktail options
 - Most recently added cocktails
 - Most popular cocktails
-- High-res images of cocktails and ingredients
-- Autocomplete on ingredient and cocktail name search
+- High res images of cocktails and ingredients
 
-See the [live demo](https://yummy-wakame.com/demos/cocktail-royale-vschool/) for desktop (pink) and mobile (blue) themes.
+#### Screenshots:
+- LEFT: Desktop - pink color scheme
+- RIGHT: Responsive - blue color scheme
 
-## Recent updates
+<a href="https://yummy-wakame.com/demos/cocktail-royale-vschool/"><img src="screenshot.png" alt="Cocktail Royale on desktop in pink and on a phone in blue"></a>
 
-- **2026-07-28:** Redeployed Mochahost demo with refreshed cocktail-names cache; dependency security baseline clean (`axios`, `postcss`, `shell-quote` via Dependabot).
-- Added autocomplete to both search inputs (ingredient and cocktail name suggestions).
-- Updated the Popular Cocktails page with a curated list (alphabetical ordering).
-- Updated Latest Cocktails behavior to improve how recent drinks are sourced and displayed.
+#### Built with
+React 18, React Router 5, Axios, Vite, Materialize CSS, and one small PHP script on the server.
 
-## Local development
+#### The API key
+The app never contains the TheCocktailDB key. The browser only talks to `api/index.php`, a small PHP script that adds the key on the server, allows only the requests this app needs, and caches the answers.
 
-### Prerequisites
+The script reads the key from either:
+- an environment variable named `COCKTAILDB_API_KEY`, or
+- a file named `cocktail-royale-secrets.php` in the folder **above** the website's public folder, containing `<?php return ['COCKTAILDB_API_KEY' => 'your key'];`
 
-- Node.js (current LTS recommended)
-- npm
-- A [CocktailDB](https://www.thecocktaildb.com/) API key in `.env` (see [Environment variables](#environment-variables))
+The popular, latest and full ingredient lists need a premium TheCocktailDB key. Never commit the key.
 
-### Install
+#### Run it locally
+Needs Node and PHP, with `COCKTAILDB_API_KEY` set in the terminal.
 
-```bash
+```
 npm install
-```
-
-### Run development server (frontend only)
-
-Starts Vite on port **5173**.
-
-```bash
-npm start
-```
-
-### Run frontend + cocktail-name cache API (recommended locally)
-
-Starts Vite and a small Node server on port **3001** that serves **`/api/cocktail-names`** (weekly disk cache under `server/cache/`).
-
-The names API responds immediately on a **cold** cache (`building: true`, empty `names`) while it fills the cache in the background; the app retries until names are ready. The SPA also **defers** the first fetch until the browser is idle so the welcome screen is not blocked.
-
-```bash
-npm run dev
-```
-
-### Cocktail name list server (standalone)
-
-```bash
-npm run server
-```
-
-Refresh the on-disk cache once (writes `server/cache/cocktail-names.json`), for example before a production build or from a weekly cron job:
-
-```bash
-npm run refresh-cocktail-names
-```
-
-### Build production bundle (generic)
-
-```bash
 npm run build
-```
-
-### Preview production build locally
-
-```bash
 npm run preview
 ```
 
-## How cocktail names work (dev vs production)
+Then open http://127.0.0.1:8090. For live reloading, leave `npm run preview` running and start `npm start` in a second terminal.
 
-| Context | Names source |
-|---|---|
-| **Local dev** (`npm run dev`) | Live Node cache at `/api/cocktail-names` |
-| **Production static build** | Baked file at `data/cocktail-names.json` inside `dist/` |
-| **Override** | Set `VITE_COCKTAIL_NAMES_URL` to any absolute JSON URL |
+`npm run refresh-names` updates the cocktail names used by the autocomplete.
 
-The Mochahost demo uses the static file path. The Node cache server is for local development and for generating that file before you build.
-
-## Deploy to Mochahost (V School demo)
-
-From the project root, with `VITE_API_KEY` set in `.env`:
-
-```bash
-npm run build:vschool-demo
-```
-
-That script:
-
-1. Refreshes `server/cache/cocktail-names.json` from TheCocktailDB
-2. Copies it to `public/data/cocktail-names.json`
-3. Runs `vite build --base=/demos/cocktail-royale-vschool/`
-
-Upload **everything inside `dist/`** to:
-
-`/home/yummywak/public_html/demos/cocktail-royale-vschool/`
-
-Example via SCP (adjust key path if needed):
-
-```powershell
-# Create archive locally (from dist/)
-tar -a -cf cocktail-royale-vschool-deploy.zip -C dist .
-
-# Upload and extract on server
-scp -i "$env:USERPROFILE\.ssh\olivi_mochahost_nopass" cocktail-royale-vschool-deploy.zip yummywak@65.181.116.152:/home/yummywak/public_html/demos/cocktail-royale-vschool/
-ssh -i "$env:USERPROFILE\.ssh\olivi_mochahost_nopass" yummywak@65.181.116.152 "cd /home/yummywak/public_html/demos/cocktail-royale-vschool && rm -rf assets && unzip -o cocktail-royale-vschool-deploy.zip && rm -f cocktail-royale-vschool-deploy.zip"
-```
-
-Remove the old `assets/` folder before extracting so stale hashed JS/CSS files are not left behind.
-
-**No server restart** is required after deploy — Apache serves the new static files immediately.
-
-### Rollback
-
-Keep the previous `dist/` zip locally. Re-upload and extract over the demo folder if needed.
-
-## Environment variables
-
-The app expects a [CocktailDB](https://www.thecocktaildb.com/) API key.
-
-- Preferred (Vite): `VITE_API_KEY`
-- Backward-compatible fallback: `REACT_APP_API_KEY`
-
-Optional — only if the names JSON is hosted somewhere other than the default static path:
-
-- `VITE_COCKTAIL_NAMES_URL` — e.g. `https://yummy-wakame.com/demos/cocktail-royale-vschool/data/cocktail-names.json`
-
-Create a `.env` file in the project root (see `.env.example`):
-
-```bash
-VITE_API_KEY=your_api_key_here
-# VITE_COCKTAIL_NAMES_URL=https://your-host/data/cocktail-names.json
-```
-
-## Other scripts
-
-- `npm run prepare-static-cache` — copy `server/cache/cocktail-names.json` to `public/data/` (used by `build:vschool-demo`)
-- `npm run deploy` — legacy Surge.sh one-liner; **not used** for the Mochahost demo
-
-## Git (line endings)
-
-The repo includes a `.gitattributes` file so text files stay **LF** in Git and you avoid whole-file “changed” noise from CRLF/LF alone. Commit with `git add -A`, then `git commit` and `git push` as usual.
+#### Put it online
+`npm run build` makes a `dist` folder for the root of a domain. `npm run build:demo` makes one for `/demos/cocktail-royale-vschool/`. Upload the contents of `dist` to an Apache host with PHP.

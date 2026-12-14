@@ -27,6 +27,7 @@ class NonAlcoholicList extends Component {
                         items={nonAlcoholicDrinks}
                         drinkThumbProps={this.props}
                     />
+                    <p className="center-align">{this.props.errMsg}</p>
                 </div>
             </main>
         )
