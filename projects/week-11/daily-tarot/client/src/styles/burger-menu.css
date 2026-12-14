@@ -1,0 +1,126 @@
+/* ── Sidebar nav link styles ─────────────────────────────────── */
+#sidebar a {
+    width: 200px;
+    padding-left: 20px;
+    text-decoration: none;
+    display: block;
+    padding: 1em 1em 1em 1.2em;
+    outline: 0;
+    border-bottom: 1px solid #00000033;
+    color: whitesmoke;
+    text-shadow: 0 0 1px #ffffff1a;
+    letter-spacing: 1px;
+    transition: all .4s ease-in;
+}
+
+#sidebar a:hover, #sidebar a:focus {
+    background: #451e3e;
+    color: #e4ab37;
+}
+
+#sidebar a.active {
+    background: #651e3e;
+    color: #e4ab37;
+    border-left: 3px solid #e4ab37;
+    font-weight: 700;
+}
+
+/* ── Burger button ───────────────────────────────────────────── */
+.bm-burger-button {
+    position: fixed;
+    width: 30px;
+    height: 25px;
+    left: 20px;
+    top: 20px;
+    z-index: 2000 !important;
+}
+
+.right .bm-burger-button {
+    left: initial;
+    right: 36px;
+}
+
+.bm-burger-bars {
+    background: whitesmoke;
+}
+
+/* ── Cross / close button ────────────────────────────────────── */
+.bm-cross {
+    background: #bdc3c7;
+}
+
+.bm-cross-button {
+    height: 24px;
+    width: 24px;
+}
+
+/* ── Menu wrap & overlay ─────────────────────────────────────── */
+.bm-menu-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 3000 !important;
+}
+
+.bm-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2999 !important;
+}
+
+/* ── Menu panel ──────────────────────────────────────────────── */
+.bm-menu {
+    background: #251e3e;
+    padding: 2.5em 0 0;
+    font-size: 1.15em;
+    overflow-x: hidden;
+}
+
+.bm-item-list {
+    padding-top: 65px;
+    color: whitesmoke;
+}
+
+.bm-item-list a {
+    padding: 0.8em;
+}
+
+.bm-item-list a span {
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+.bm-item:focus {
+    outline: none;
+}
+
+/* ── Info / login floating buttons ───────────────────────────── */
+#info-button div, #login-button div {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 4000;
+    width: 40px;
+    height: 40px;
+    border-radius: 25px;
+    background-color: whitesmoke;
+    color: #ff3366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 24px;
+    font-weight: bolder;
+    cursor: pointer;
+    transition: all 0.3s ease-in;
+}
+
+#login-button div {
+    right: auto;
+    left: 12px;
+}
+
+#info-button div:hover, #login-button div:hover {
+    background-color: #ff3366;
+    color: white;
+}
