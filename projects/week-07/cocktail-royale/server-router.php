@@ -20,6 +20,6 @@ if (substr($file, -4) === '.php') {
     return;
 }
 $types = ['html' => 'text/html; charset=utf-8', 'js' => 'text/javascript', 'css' => 'text/css', 'json' => 'application/json',
-    'png' => 'image/png', 'gif' => 'image/gif', 'ico' => 'image/x-icon'];
+    'png' => 'image/png', 'svg' => 'image/svg+xml', 'gif' => 'image/gif', 'ico' => 'image/x-icon'];
 header('Content-Type: ' . ($types[pathinfo($file, PATHINFO_EXTENSION)] ?? 'application/octet-stream'));
 readfile($file);

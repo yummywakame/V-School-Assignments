@@ -3,6 +3,7 @@ import { Switch, Route } from 'react-router-dom'
 import { withRouter } from 'react-router-dom'
 import LoadOverlay from './components/LoadOverlay.js'
 import WelcomeSplash from './components/WelcomeSplash.js'
+import NewSiteNotice from './components/NewSiteNotice.js'
 import { withListData } from './context/BigDataProvider.js'
 import TopMenu from './components/TopMenu.js'
 import PopularList from './components/PopularList.js'
@@ -266,6 +267,7 @@ class App extends Component {
             <div id="container">
 
                 <WelcomeSplash />
+                <NewSiteNotice />
 
                 <LoadOverlay />
                 <header>

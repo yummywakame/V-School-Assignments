@@ -1015,3 +1015,113 @@ body.blue-theme.keyboard-focused .select-dropdown.dropdown-content li:focus {
     display: none !important;
     z-index: 0;
 }
+
+/* Notice about the new website //////////////////////////////*/
+
+.new-site-notice {
+    width: calc(100vw - 2rem);
+    max-width: 30rem;
+    max-height: calc(100vh - 2rem);
+    margin: auto;
+    padding: 0;
+    overflow-y: auto;
+    color: white;
+    text-align: center;
+    background-color: #1c000e;
+    border: 1px solid #e91e63;
+    border-radius: 4px;
+    box-shadow: 0 0 40px rgba(233, 30, 99, 0.5);
+}
+
+.new-site-notice::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.new-site-notice__body {
+    padding: 2rem 1.5rem 1.25rem;
+}
+
+.new-site-notice h2 {
+    margin: 0 0 1rem;
+    font-size: 28px;
+}
+
+.new-site-notice p {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.new-site-notice__logo {
+    width: 100%;
+    max-width: 18rem;
+    height: auto;
+    margin: 0 auto 1rem;
+}
+
+.new-site-notice__logo--pink {
+    display: block;
+}
+
+.new-site-notice__logo--blue {
+    display: none;
+}
+
+.new-site-notice__go,
+.new-site-notice__stay {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    border: 0;
+    border-radius: 2px;
+    cursor: pointer;
+}
+
+.new-site-notice a.new-site-notice__go {
+    margin-top: 1.5rem;
+    color: white !important;
+    font-weight: 600;
+    background-color: #d81b60;
+}
+
+.new-site-notice a.new-site-notice__go:hover {
+    background-color: #c2185b;
+}
+
+.new-site-notice .new-site-notice__stay {
+    margin-top: 0.5rem;
+    color: white;
+    text-decoration: underline;
+    background-color: transparent;
+}
+
+.new-site-notice__go:focus-visible,
+.new-site-notice__stay:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.blue-theme .new-site-notice {
+    background-color: #0b1038;
+    border-color: #03a9f4;
+    box-shadow: 0 0 40px rgba(3, 169, 244, 0.5);
+}
+
+.blue-theme .new-site-notice__logo--pink {
+    display: none;
+}
+
+.blue-theme .new-site-notice__logo--blue {
+    display: block;
+}
+
+.blue-theme .new-site-notice a.new-site-notice__go {
+    background-color: #0277bd;
+}
+
+.blue-theme .new-site-notice a.new-site-notice__go:hover {
+    background-color: #01579b;
+}
