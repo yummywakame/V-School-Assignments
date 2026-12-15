@@ -8,5 +8,6 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | portraits-1.jpg | [photo-1534954553104-88cb75be7648](https://images.unsplash.com/photo-1534954553104-88cb75be7648) | Unsplash License | Original 2019 demo photo |
 | portraits-2.jpg | [photo-1519011985187-444d62641929](https://images.unsplash.com/photo-1519011985187-444d62641929) | Unsplash License | Original 2019 demo photo |
 | travel-1.jpg | [photo-1494256463612-66a664fd17e8](https://images.unsplash.com/photo-1494256463612-66a664fd17e8) | Unsplash License | Original 2019 demo photo |
+| ../../../src/gfx/welcome.jpg | From collection [2569191](https://unsplash.com/collections/2569191) | Unsplash License | Original 2019 welcome and login background |
 
-Photographer names and the remaining photos (and the welcome and "Portfolio" backgrounds in `client/src/gfx/`) are still to be added.
+Photographer names and the remaining photos (and the "Portfolio" background, `client/src/gfx/bokeh.jpg`) are still to be added.
