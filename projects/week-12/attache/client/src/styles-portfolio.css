@@ -66,6 +66,7 @@
 #portfolio-contact-screen img {
     width: 250px;
     height: 250px;
+    object-fit: cover; /* fill the circle without squishing a non-square photo */
     float: left;
     border-radius: 200px;
     margin: 40px 0 0 40px;
