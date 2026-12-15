@@ -1,10 +1,11 @@
-// Creates the demo portfolio (Jay Bloggs, a made-up photographer) and, once, your admin login.
+// Loads the read-only demo: Jay Bloggs, a made-up photographer, with 3 categories and 20 photos.
 // Safe to run again: it replaces Jay Bloggs' categories and items and leaves everyone else alone.
 //
-//   npm run seed
+//   npm run seed:demo
 //
-// Reads MONGODB_URI, DEMO_USERNAME (default jaybloggs), DEMO_PASSWORD (default attache-demo), SEED_ADMIN_USERNAME and
-// SEED_ADMIN_PASSWORD from .env. Photos are in client/public/images/demo/ (see CREDITS.md there).
+// Reads MONGODB_URI, DEMO_USERNAME (default jaybloggs) and DEMO_PASSWORD (default attache-demo) from .env.
+// Set the same DEMO_USERNAME and DEMO_PASSWORD on the server to turn the demo login on.
+// The photos are in demo/images/ (see CREDITS.md there); the server serves them at images/demo/.
 require('dotenv').config({ quiet: true })
 const mongoose = require('mongoose')
 const User = require('../models/User.js')
@@ -88,22 +89,6 @@ const main = async () => {
     }
     console.log(`[o] Demo portfolio "${DEMO_USERNAME}": ${Object.keys(portfolio).length} categories, ${count} items`)
 
-    // Your admin login, created once. Its password is never changed by this script.
-    const adminName = (process.env.SEED_ADMIN_USERNAME || '').toLowerCase()
-    const adminPassword = process.env.SEED_ADMIN_PASSWORD || ''
-    if (adminName && adminPassword) {
-        if (adminPassword.length < 8) throw new Error('SEED_ADMIN_PASSWORD must be at least 8 characters')
-        const existing = await User.findOne({ username: adminName })
-        if (existing) {
-            if (!existing.isAdmin) await User.updateOne({ _id: existing._id }, { isAdmin: true })
-            console.log(`[o] Admin "${adminName}" already exists (password unchanged)`)
-        } else {
-            await new User({ username: adminName, password: adminPassword, isAdmin: true }).save()
-            console.log(`[o] Admin "${adminName}" created`)
-        }
-    } else {
-        console.log('[i] No SEED_ADMIN_USERNAME/SEED_ADMIN_PASSWORD in .env, so no admin login was created')
-    }
 }
 
 main()

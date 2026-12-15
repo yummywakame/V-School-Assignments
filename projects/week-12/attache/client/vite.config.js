@@ -15,7 +15,9 @@ export default defineConfig(({ mode }) => {
             proxy: {
                 '/auth': 'http://localhost:7000',
                 '/api': 'http://localhost:7000',
-                '/public': 'http://localhost:7000'
+                '/public': 'http://localhost:7000',
+                // The demo's photos live in demo/images and are served by the server
+                '/images/demo': 'http://localhost:7000'
             }
         }
     }

@@ -15,7 +15,8 @@ const authLimiter = rateLimit({
     skip: () => process.env.NODE_ENV === 'test'
 })
 
-const signupEnabled = () => process.env.ALLOW_SIGNUP === 'true'
+// Signup is open unless ALLOW_SIGNUP is false (a public read-only demo turns it off)
+const signupEnabled = () => process.env.ALLOW_SIGNUP !== 'false'
 const demoUsername = () => (process.env.DEMO_USERNAME || '').toLowerCase()
 // The demo login is public on purpose: the login form shows it, and the demo account can't change anything
 const demoPassword = () => process.env.DEMO_PASSWORD || 'attache-demo'

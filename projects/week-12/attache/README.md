@@ -49,19 +49,22 @@ The 2019 app ran on Heroku, which has gone. In 2026 it was brought back as a liv
 - **Public portfolios:** logged-out visitors read portfolios through read-only routes that leave out private fields.
 - **Input:** routes accept only the expected fields, with length limits, and links and image addresses are checked before they're saved or shown.
 - **Protection:** Helmet security headers, and rate limits on the API, login and signup.
-- **Photos:** the 2019 demo loaded random photos from source.unsplash.com, which no longer works. The photos are now stored with the app. Credits are in [client/public/images/demo/CREDITS.md](client/public/images/demo/CREDITS.md).
-- **Demo:** signup is turned off and the demo login is read-only, so visitors can't add content.
+- **Photos:** the 2019 demo loaded random photos from source.unsplash.com, which no longer works. The photos are now stored with the app. Credits are in [demo/images/CREDITS.md](demo/images/CREDITS.md).
+- **Demo kept apart:** out of the box it runs as a normal app with signup open. The read-only demo (Jay Bloggs and his photos, in [demo/](demo)) is turned on with settings, so the same code runs both ways.
 
 ### Run it on your computer
 You need Node 22 or later and a MongoDB database (a free MongoDB Atlas cluster works).
 
 1. Copy `.env.example` to `.env` and fill in the settings it lists. Never commit `.env`.
-2. Install and load the demo data:
+2. Install the server's packages:
    ```
    npm ci
-   npm run seed
    ```
-3. Build the client and start the server:
+3. Optional: create your admin login (set `SEED_ADMIN_USERNAME` and `SEED_ADMIN_PASSWORD` first). An admin can see and change everything.
+   ```
+   npm run create-admin
+   ```
+4. Build the client and start the server:
    ```
    cd client
    npm ci
@@ -69,18 +72,37 @@ You need Node 22 or later and a MongoDB database (a free MongoDB Atlas cluster w
    cd ..
    npm start
    ```
-4. Open http://localhost:7000 (or the `PORT` you set).
+5. Open http://localhost:7000 (or the `PORT` you set) and sign up.
 
 For live reloading while you work on the client, run the server on port 7000 and `npm run dev` in `client`, then open http://localhost:3000.
 
 Run the tests with `npm test`. They use an in-memory MongoDB, so they don't touch your database.
 
+### How to run a read-only demo
+This is how the live demo above is set up. Visitors get a filled-in login for a made-up photographer, can look at everything, and can't change anything or sign up.
+
+1. Load the demo portfolio (Jay Bloggs: 3 categories, 20 photos). It's safe to run again: it replaces Jay's categories and items and leaves other users alone.
+   ```
+   npm run seed:demo
+   ```
+2. On the server, set:
+   - `DEMO_USERNAME` and `DEMO_PASSWORD`: the demo login (by default `jaybloggs` and `attache-demo`). The login form fills them in, so the password is public; don't reuse a real one.
+   - `ALLOW_SIGNUP=false`, so strangers can't create accounts.
+
+Leave `DEMO_USERNAME` empty and the demo login, its banner and the read-only rule all switch off. The demo's photos are in [demo/images](demo/images) and are served at `images/demo/`.
+
 ### Settings
-Set these in `.env` locally, or in cPanel > Setup Node.js App on the live server. `.env.example` explains each one.
+Set these in `.env` locally, or in your host's settings for the live server. `.env.example` explains each one.
 
 `MONGODB_URI`, `SECRET`, `PORT`, `NODE_ENV`, `APP_BASE`, `ALLOW_SIGNUP`, `DEMO_USERNAME`, `DEMO_PASSWORD`, `SEED_ADMIN_USERNAME`, `SEED_ADMIN_PASSWORD`
 
-The client's `VITE_BASE_PATH` (in `client/.env.development` and `client/.env.production`) must match `APP_BASE`.
-
 ### Deploying
-The live demo is served from `/demos/attache` as a Node.js app on cPanel hosting. Build the client on your computer with `npm run build` in `client`, upload the app outside the web folder, and on the server install with `npm ci --omit=dev --ignore-scripts`.
+1. If the app lives at a subpath (like `/demos/attache`), set `APP_BASE` on the server, and put the same path with a trailing slash in `client/.env.production.local` (not committed):
+   ```
+   VITE_BASE_PATH=/demos/attache/
+   ```
+2. Build the client with `npm run build` in `client`.
+3. Upload the app outside the web folder: `app.js`, `server.js`, `package.json`, `package-lock.json`, `middleware`, `models`, `routes`, `client/build`, and `demo` if you run the demo.
+4. On the server, install with `npm ci --omit=dev --ignore-scripts` and start `server.js`.
+
+The live demo runs as a Node.js app on cPanel hosting (Setup Node.js App), where the settings are entered.

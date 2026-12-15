@@ -55,6 +55,15 @@ describe('signup and login', () => {
         }
     })
 
+    it('leaves signup open when ALLOW_SIGNUP is not set', async () => {
+        delete process.env.ALLOW_SIGNUP
+        try {
+            assert.equal((await api().get('/auth/config')).body.signupEnabled, true)
+        } finally {
+            process.env.ALLOW_SIGNUP = 'true'
+        }
+    })
+
     it('rejects missing, forged and expired tokens', async () => {
         const alice = await User.findOne({ username: 'alice' })
         assert.equal((await api().get('/api/category/v1')).status, 401)
@@ -95,5 +104,11 @@ describe('client files', () => {
         const res = await api().get('/assets/missing.css')
         assert.equal(res.status, 404)
         assert.doesNotMatch(res.headers['content-type'], /html/)
+    })
+
+    it('serves the demo photos at images/demo/', async () => {
+        const res = await api().get('/images/demo/jay-camera.jpg')
+        assert.equal(res.status, 200)
+        assert.match(res.headers['content-type'], /image\/jpeg/)
     })
 })

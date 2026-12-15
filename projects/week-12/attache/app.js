@@ -31,12 +31,13 @@ app.use(helmet({
     contentSecurityPolicy: {
         directives: {
             defaultSrc: ["'self'"],
-            scriptSrc: ["'self'"],
+            // Cloudflare Web Analytics: Cloudflare adds its visitor-stats script to the live pages
+            scriptSrc: ["'self'", 'https://static.cloudflareinsights.com'],
             styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
             fontSrc: ["'self'", 'https://fonts.gstatic.com'],
             // Portfolio images can be any https address the owner pastes in
             imgSrc: ["'self'", 'data:', 'https:'],
-            connectSrc: ["'self'"],
+            connectSrc: ["'self'", 'https://cloudflareinsights.com'],
             // upgrade-insecure-requests and HSTS break plain-HTTP local addresses
             upgradeInsecureRequests: isProd ? [] : null
         }
@@ -52,6 +53,8 @@ app.use(express.json({ limit: '20kb' }))
 const STATIC_DIR = path.join(__dirname, 'client', 'build')
 const staticFiles = express.static(STATIC_DIR, { index: false })
 app.use(APP_BASE + '/', staticFiles)
+// The demo's photos (demo/images) are kept apart from the app and served at images/demo/
+app.use(APP_BASE + '/images/demo', express.static(path.join(__dirname, 'demo', 'images'), { index: false }))
 
 const mount = p => APP_BASE + p
 
