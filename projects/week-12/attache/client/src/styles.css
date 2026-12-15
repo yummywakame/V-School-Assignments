@@ -502,3 +502,69 @@ button:first-of-type {
 .portfolio-form label {
     cursor: pointer;
 }
+
+/* ---- Phones and small tablets (2026) ---- */
+@media (max-width: 940px) {
+    .center-crop {
+        width: auto;
+        max-width: 900px;
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    #admin-nav, #portfolio-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #admin-nav li, #portfolio-nav li {
+        border-width: 8px;
+        letter-spacing: 1pt;
+    }
+}
+
+@media (max-width: 640px) {
+    form>div:last-child, .card>div,
+    form .form-fields,
+    #user-info-form,
+    #portfolio-contact-screen .card {
+        grid-template-columns: 100%;
+    }
+
+    input, select, option,
+    #user-info-form input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #login-screen, .login-form, #categories-screen {
+        width: auto;
+        max-width: 440px;
+    }
+
+    #login-screen h1 {
+        font-size: 56px;
+    }
+
+    #user-info-edit-screen img,
+    #portfolio-contact-screen img {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    #portfolio-category-screen img {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .portflio-cols-3 {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 1fr;
+    }
+}
