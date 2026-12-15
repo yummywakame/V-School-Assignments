@@ -67,6 +67,17 @@ export default function BigDataProvider({ children }) {
         api.get('auth/config').then(res => setAuthConfig(res.data)).catch(() => {})
     }, [])
 
+    // The user saved at login can be out of date (changed elsewhere, or the demo was reloaded),
+    // so fetch the current record once when the app opens with a login
+    const userId = user._id
+    useEffect(() => {
+        if (!token || !userId) return
+        api.get(`api/user/v1/${userId}`).then(res => {
+            localStorage.setItem('user', JSON.stringify(res.data))
+            setUser(res.data)
+        }).catch(() => {})
+    }, [token, userId])
+
     // Shows any other error from an admin action
     const report = useCallback(err => {
         if (!err?.response?.data?.demo && err?.response?.status !== 401) showNotice(errorMessage(err))
