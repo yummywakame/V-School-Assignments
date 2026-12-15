@@ -18,7 +18,7 @@ export default function BigDataProvider({ children }) {
     const [allPortfolioItems, setAllPortfolioItems] = useState([])
     const [currentCategory, setCurrentCategory] = useState({})
     const [newCategory, setNewCategory] = useState('')
-    const [authConfig, setAuthConfig] = useState({ signupEnabled: false, demoEnabled: false })
+    const [authConfig, setAuthConfig] = useState({ signupEnabled: false, demoEnabled: false, demo: null })
     // The public portfolio being viewed (any user's, loaded without a login)
     const [portfolio, setPortfolio] = useState({ username: '', user: null, categories: [], items: [], status: 'idle' })
     // A short message shown at the top of the page, e.g. "This demo is read-only."
@@ -98,11 +98,6 @@ export default function BigDataProvider({ children }) {
         return res
     })
 
-    const demoLogin = () => api.post('auth/demo').then(res => {
-        saveSession(res.data.user, res.data.token)
-        return res
-    })
-
     const handleCategoryChange = event => {
         const category = allCategories.find(c => c._id === event.target.value)
         setCurrentCategory(category || {})
@@ -176,7 +171,7 @@ export default function BigDataProvider({ children }) {
     const value = {
         user, token, authConfig, notice, showNotice,
         allCategories, allPortfolioItems, currentCategory, newCategory, portfolio,
-        signup, login, demoLogin, logout,
+        signup, login, logout,
         handleChange, handleCategoryChange, handleCategorySubmit, deleteCategory,
         getCategories, getPortfolioItems, addPortfolioItem, updatePortfolioItem, deletePortfolioItem,
         updateUser, loadPortfolio

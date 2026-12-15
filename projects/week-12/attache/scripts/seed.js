@@ -3,16 +3,17 @@
 //
 //   npm run seed
 //
-// Reads MONGODB_URI, DEMO_USERNAME (default jaybloggs), SEED_ADMIN_USERNAME and
+// Reads MONGODB_URI, DEMO_USERNAME (default jaybloggs), DEMO_PASSWORD (default attache-demo), SEED_ADMIN_USERNAME and
 // SEED_ADMIN_PASSWORD from .env. Photos are in client/public/images/demo/ (see CREDITS.md there).
 require('dotenv').config({ quiet: true })
-const crypto = require('crypto')
 const mongoose = require('mongoose')
 const User = require('../models/User.js')
 const Category = require('../models/Category.js')
 const PortfolioItem = require('../models/PortfolioItem.js')
 
 const DEMO_USERNAME = (process.env.DEMO_USERNAME || 'jaybloggs').toLowerCase()
+const { demoPassword } = require('../routes/auth.js')
+const DEMO_PASSWORD = demoPassword()
 
 // No real contact details: example.com and a 555-01xx number are reserved for examples
 const demoProfile = {
@@ -44,10 +45,10 @@ const main = async () => {
     await mongoose.connect(process.env.MONGODB_URI)
     await User.init()
 
-    // The demo account: no usable password (it logs in through "Try the demo" only)
+    // The read-only demo account. Its password is public: the login form fills it in.
     let jay = await User.findOne({ username: DEMO_USERNAME })
-    if (!jay) jay = new User({ username: DEMO_USERNAME, password: crypto.randomBytes(32).toString('hex') })
-    jay.set({ ...demoProfile, isDemo: true, isAdmin: false })
+    if (!jay) jay = new User({ username: DEMO_USERNAME, password: DEMO_PASSWORD })
+    jay.set({ ...demoProfile, password: DEMO_PASSWORD, isDemo: true, isAdmin: false })
     await jay.save()
 
     await PortfolioItem.deleteMany({ userId: jay._id })

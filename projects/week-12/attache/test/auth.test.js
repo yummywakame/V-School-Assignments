@@ -68,13 +68,15 @@ describe('signup and login', () => {
 describe('the demo account', () => {
     let demo
     before(async () => {
-        await new User({ username: 'demo', password: 'not-used-for-login-1', isDemo: true }).save()
+        await new User({ username: 'demo', password: 'attache-demo', isDemo: true }).save()
     })
 
-    it('logs in without a password but not with one', async () => {
-        assert.equal((await api().post('/auth/login').send({ username: 'demo', password: 'not-used-for-login-1' })).status, 401)
-        const res = await api().post('/auth/demo')
+    it('is offered on the login page and logs in with its public password', async () => {
+        const config = await api().get('/auth/config')
+        assert.deepEqual(config.body.demo, { username: 'demo', password: 'attache-demo' })
+        const res = await api().post('/auth/login').send(config.body.demo)
         assert.equal(res.status, 200)
+        assert.equal(res.body.user.isDemo, true)
         demo = { Authorization: `Bearer ${res.body.token}` }
     })
 
@@ -83,5 +85,7 @@ describe('the demo account', () => {
         const res = await api().post('/api/category/v1').set(demo).send({ title: 'Junk' })
         assert.equal(res.status, 403)
         assert.equal(res.body.errMsg, 'This demo is read-only.')
+        const me = (await api().get('/api/category/v1').set(demo)).body
+        assert.equal(me.length, 0)
     })
 })

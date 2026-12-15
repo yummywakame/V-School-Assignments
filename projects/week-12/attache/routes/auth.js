@@ -17,10 +17,13 @@ const authLimiter = rateLimit({
 
 const signupEnabled = () => process.env.ALLOW_SIGNUP === 'true'
 const demoUsername = () => (process.env.DEMO_USERNAME || '').toLowerCase()
+// The demo login is public on purpose: the login form shows it, and the demo account can't change anything
+const demoPassword = () => process.env.DEMO_PASSWORD || 'attache-demo'
 
-// What the login page should offer
+// What the login page should offer, including the demo login to fill in
 authRouter.get('/config', (req, res) => {
-    res.json({ signupEnabled: signupEnabled(), demoEnabled: Boolean(demoUsername()) })
+    const demo = demoUsername() ? { username: demoUsername(), password: demoPassword() } : null
+    res.json({ signupEnabled: signupEnabled(), demoEnabled: Boolean(demo), demo })
 })
 
 authRouter.post('/signup', authLimiter, (req, res, next) => {
@@ -42,7 +45,7 @@ authRouter.post('/signup', authLimiter, (req, res, next) => {
 authRouter.post('/login', authLimiter, validate('login'), async (req, res, next) => {
     try {
         const user = await User.findOne({ username: req.body.username })
-        if (!user || user.isDemo || !(await user.checkPassword(req.body.password))) {
+        if (!user || !(await user.checkPassword(req.body.password))) {
             return res.status(401).json({ errMsg: 'Username or password are incorrect' })
         }
         return res.json({ user: user.withoutPassword(), token: signToken(user) })
@@ -51,16 +54,5 @@ authRouter.post('/login', authLimiter, validate('login'), async (req, res, next)
     }
 })
 
-// "Try the demo": logs in as the read-only demo account named by DEMO_USERNAME.
-authRouter.post('/demo', authLimiter, async (req, res, next) => {
-    try {
-        const username = demoUsername()
-        const user = username && await User.findOne({ username, isDemo: true })
-        if (!user) return res.status(404).json({ errMsg: 'The demo is not available.' })
-        return res.json({ user: user.withoutPassword(), token: signToken(user) })
-    } catch (err) {
-        next(err)
-    }
-})
-
 module.exports = authRouter
+module.exports.demoPassword = demoPassword
