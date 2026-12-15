@@ -23,7 +23,7 @@ const demoProfile = {
     address: '123 Example Street, Anytown',
     phone: '555-0123',
     email: 'jay@example.com',
-    imgUrl: ''
+    imgUrl: 'images/demo/jay-camera.jpg'
 }
 
 // The four photos from the 2019 demo, with their 2019 titles
