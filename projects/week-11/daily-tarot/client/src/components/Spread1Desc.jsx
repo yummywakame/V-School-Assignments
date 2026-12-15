@@ -25,7 +25,7 @@ class Spread1Desc extends React.Component {
                         <div id="tabs">
                             <button onClick={() => this.showHideTabContents("meaning")} className={(this.state.currentTab === "meaning" || !this.state.currentTab) ? "selected" : ""}>Meaning</button>
                             <button onClick={() => this.showHideTabContents("description")} className={this.state.currentTab === "description" ? "selected" : ""}>Description</button>
-                            <button onClick={() => this.showHideTabContents("notes")} className={this.state.currentTab === "notes" ? "selected" : ""}>Notes</button>
+                            <button onClick={() => this.showHideTabContents("notes")} className={this.state.currentTab === "notes" ? "selected" : ""}>Diary</button>
                         </div>
 
                         {(this.state.currentTab === "meaning" || !this.state.currentTab) &&
@@ -42,14 +42,14 @@ class Spread1Desc extends React.Component {
                         {this.state.currentTab === "description" &&
                             <div className="card purple-bg">
                                 <h2>{name} Card Description</h2>
-                                <i className="blue">Based on the <a href="https://amzn.to/2I5FCMf">Rider-Waite</a> tarot deck</i>
-                                <div dangerouslySetInnerHTML={{ __html: desc }}></div>
+                                <p className="card-symbols-intro blue"><i>What to look for in the 1909 Rider-Waite artwork</i></p>
+                                <div className="card-symbols" dangerouslySetInnerHTML={{ __html: desc }}></div>
                             </div>
                         }
 
                         {this.state.currentTab === "notes" &&
                             <div className="card purple-bg" id="add-form">
-                                <h2>Diary Notes</h2>
+                                <h2>Diary</h2>
                                 <NotesForm
                                     handleChange={handleChange}
                                     handleSubmit={handleSubmit}

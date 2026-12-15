@@ -8,7 +8,7 @@ const About = () => {
 
             <div className="card purple-bg" id="about">
                 <h2>Why this app?</h2>
-                <p><i>This was my final project as a student for the Full-Stack MERN course (Feb 2019 Cohort) at <a href="https://vschool.io">V School</a>, taught by <a href="https://coursework.vschool.io/author/nate-jensen/">Nate Jensen</a>.</i></p>
+                <p><i>This was my final project as a student for the Full-Stack MERN course (January 2019 Cohort) at <a href="https://vschool.io">V School</a>, taught by <a href="https://coursework.vschool.io/author/nate-jensen/">Nate Jensen</a>.</i></p>
                 <p>We were required to create a JavaScript app in React in one week that includes: </p>
                 <ul>
                     <li>Full back-end and front-end servers</li>
@@ -19,6 +19,7 @@ const About = () => {
                     <li>Components that use Protected Routes</li>
                     <li>Utilize Props, Providers and Consumers</li>
                 </ul>
+                <p>This is the original version, kept here as a demo. Daily Tarot has since been redesigned from the ground up: see the new version at <a href="https://dailytarot.yummywakame.com">dailytarot.yummywakame.com</a>.</p>
 
                 <h2>Author</h2>
                 <h4>OLIVIA MEIRING</h4>
@@ -29,9 +30,9 @@ const About = () => {
                 </p>
 
                 <h2>Credits</h2>
-                <p>All card images from the most beautiful tarot deck in the world ~ <a href="https://amzn.to/2G6kELm">The Universal Fantasy Tarot Deck</a>. The images were sourced <a href="http://www.marytcusack.com/maryc/tarot/UniversalFantasy.html">here</a>.</p>
-                <p>The deck is based on the high fantasy novel genre and the imagined literary setting fathered by J.R.R. Tolkien whose Middle-Earth is a blend of magic and the Middle Ages, and is inhabited by dragons, undead, demons, elves, dwarves, wizards, and heroes. This deck pictures all of these plus more mythical creatures: giant rodents, centaurs, satyrs, giant lammergeiers, water sprites, enormous flying snails, etc.</p>
-                <p>All tarot card descriptions are from <a href="https://www.biddytarot.com">Biddy Tarot</a> ~ by far the best and most accurate descriptions I have found on the web.</p>
+                <p>The card images are the Rider-Waite tarot deck, drawn by Pamela Colman Smith under the direction of A. E. Waite and first published in 1909. The artwork is in the public domain.</p>
+                <p>The scans were restored by Steve P. (<a href="https://steve-p.org/cards/RWSa.html">steve-p.org</a>) and come from the <a href="https://github.com/mixvlad/TarotCards">mixvlad/TarotCards</a> repository on GitHub.</p>
+                <p>The card meanings and descriptions were written for Daily Tarot. When this app was first built it used <a href="https://amzn.to/2G6kELm">The Universal Fantasy Tarot Deck</a> and card text from <a href="https://www.biddytarot.com">Biddy Tarot</a>.</p>
                 <p>The responsive burger menu was created with the help of <a href="https://github.com/negomi/react-burger-menu">React Burger Menu</a>.</p>
 
             </div>

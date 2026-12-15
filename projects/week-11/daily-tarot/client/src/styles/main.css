@@ -268,6 +268,50 @@ main {
     border-top-right-radius: 0;
 }
 
+/* Card Description tab: symbols in the 1909 artwork */
+.card-symbols-intro {
+    max-width: 36rem;
+    margin: 0 auto 1.5rem !important;
+    text-align: center;
+}
+
+.card-symbols {
+    max-width: 36rem;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.card-symbols ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card-symbols li {
+    position: relative;
+    padding: 1rem 0 1rem 1.75rem;
+    border-top: 1px solid rgba(228, 171, 55, 0.2);
+    line-height: 1.5;
+}
+
+.card-symbols li:first-child {
+    border-top: none;
+}
+
+.card-symbols li::before {
+    content: "\2726";
+    position: absolute;
+    left: 0;
+    top: 1rem;
+    color: #e4ab37;
+}
+
+.card-symbols li strong {
+    display: block;
+    color: #e4ab37;
+    margin-bottom: 0.25rem;
+}
+
 /* FORM STUFF */
 
 #profile-form {

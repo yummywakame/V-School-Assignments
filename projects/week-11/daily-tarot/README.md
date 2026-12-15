@@ -41,4 +41,8 @@ npm start
 
 3. Open http://localhost:7000
 
-The 78 card descriptions aren't included here, because the text belongs to [Biddy Tarot](https://www.biddytarot.com). The app reads them from a `cards` collection that follows the schema in `models/Card.js`.
+The app reads its 78 cards from a `cards` collection (schema in `models/Card.js`). To fill an empty database, or to refresh the card text, run `node scripts/update-card-text.js` for a dry run, then add `--write`. The text is in `scripts/card-text.json`.
+
+#### Credits:
+- Card images: the public-domain 1909 Rider-Waite deck by Pamela Colman Smith and A. E. Waite, restored by Steve P. ([steve-p.org](https://steve-p.org/cards/RWSa.html)), from [mixvlad/TarotCards](https://github.com/mixvlad/TarotCards).
+- Card meanings and descriptions: written for Daily Tarot. The first version of the app used the Universal Fantasy Tarot deck and text from Biddy Tarot.

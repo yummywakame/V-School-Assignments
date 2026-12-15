@@ -10,7 +10,7 @@ const NotesForm = props => {
             <textarea
                 name="notes"
                 value={notes}
-                placeholder="Notes..."
+                placeholder="Write in your diary..."
                 onChange={handleChange}
                 rows="8"
                 data-gramm_editor="false" // grammarly causes textarea to jump on focus

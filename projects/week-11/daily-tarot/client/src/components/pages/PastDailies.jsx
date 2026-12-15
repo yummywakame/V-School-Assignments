@@ -36,13 +36,13 @@ class PastDailies extends Component {
                             {this.props.pastReadings.map((item, key) =>
                                 <div className="card flex-grid purple-bg" key={key}>
                                     <div className="col">
-                                        <img className={item.cards[0].isReversed ? "rev" : ""} src={publicUrl(`decks/prisma-visions/${item.cards[0].name_short}.jpg`)} alt={`${item.cards[0].name}`} />
+                                        <img className={item.cards[0].isReversed ? "rev" : ""} src={publicUrl(`decks/rider-waite/${item.cards[0].name_short}.jpg`)} alt={`${item.cards[0].name}`} />
                                     </div>
                                     <div className="col align-top">
                                         <p>{new Date(item.timeStamp).toDateString()}<br />{new Date(item.timeStamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</p>
                                         <h2 className="">{item.cards[0].name} {item.cards[0].isReversed && " (Reversed)"}</h2>
                                         <h4 className="blue">{item.cards[0].meaning}</h4>
-                                        <p className="left-align history_notes"><strong className="gold">{item.notes && `Notes:`} </strong>{item.notes}</p>
+                                        <p className="left-align history_notes"><strong className="gold">{item.notes && `Diary:`} </strong>{item.notes}</p>
                                     </div>
                                 </div>
                             )}

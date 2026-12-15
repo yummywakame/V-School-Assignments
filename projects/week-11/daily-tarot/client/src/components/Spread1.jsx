@@ -20,8 +20,8 @@ const Spread1 = (props) => {
         <div className="col">
 
           <CardFlip isFlipped={isFlipped}>
-            <Card key="front" img={publicUrl('decks/prisma-visions/cardback.jpg')} altText="Tarot Card Back" toggler={toggleOnce} />
-            <Card key="back" img={publicUrl(`decks/prisma-visions/${name_short ? name_short : `cardback`}.jpg`)} altText="Tarot Card Front" toggler={toggleOnce} isReversed={isReversed} />
+            <Card key="front" img={publicUrl('decks/rider-waite/cardback.jpg')} altText="Tarot Card Back" toggler={toggleOnce} />
+            <Card key="back" img={publicUrl(`decks/rider-waite/${name_short ? name_short : `cardback`}.jpg`)} altText="Tarot Card Front" toggler={toggleOnce} isReversed={isReversed} />
           </CardFlip>
 
         </div>
