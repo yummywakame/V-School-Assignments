@@ -5,7 +5,9 @@ import { useListData } from '../context/BigDataProvider.jsx'
 // The public portfolio's menu, built from the portfolio owner's categories
 export default function MenuPortfolio() {
     const { token, user, portfolio } = useListData()
-    const match = useMatch('/:_username/*') || useMatch('/:_username')
+    const deepMatch = useMatch('/:_username/*')
+    const homeMatch = useMatch('/:_username')
+    const match = deepMatch || homeMatch
     const username = match?.params._username || portfolio.username
     const isOwner = token && user.username === username
     return (

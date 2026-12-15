@@ -22,9 +22,11 @@ import UserContact from './components/UserContact.jsx'
 export default function App() {
     const { token, user, notice } = useListData()
     // The public portfolio pages show the portfolio menu, for visitors and for a logged-in preview
-    const onPortfolio = Boolean(
-        useMatch('/:_username') || useMatch('/:_username/contact') || useMatch('/:_username/cat/:_categoryid')
-    )
+    // (each useMatch is called on every render: hooks must never be skipped by ||)
+    const onHome = useMatch('/:_username')
+    const onContact = useMatch('/:_username/contact')
+    const onCategory = useMatch('/:_username/cat/:_categoryid')
+    const onPortfolio = Boolean(onHome || onContact || onCategory)
 
     return (
         <article>
