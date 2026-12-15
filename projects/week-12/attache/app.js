@@ -69,6 +69,8 @@ const notFound = (req, res) => res.status(404).json({ errMsg: 'Not found.' })
 app.use(mount('/auth'), notFound)
 app.use(mount('/public'), notFound)
 app.use(mount('/api'), notFound)
+// A missing build file (e.g. an old page asking for last build's stylesheet) is a plain 404, not index.html
+app.use(mount('/assets'), (req, res) => res.status(404).type('text/plain').send('Not found.'))
 
 // Any other path is a client route (e.g. /jaybloggs/cat/123), so page refreshes work
 const sendClient = (req, res) => {

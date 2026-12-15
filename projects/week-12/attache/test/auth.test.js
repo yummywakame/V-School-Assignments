@@ -89,3 +89,11 @@ describe('the demo account', () => {
         assert.equal(me.length, 0)
     })
 })
+
+describe('client files', () => {
+    it('answers a missing build file with a plain 404, not the page', async () => {
+        const res = await api().get('/assets/missing.css')
+        assert.equal(res.status, 404)
+        assert.doesNotMatch(res.headers['content-type'], /html/)
+    })
+})
