@@ -329,7 +329,7 @@ button:first-of-type {
     background-position: center;
     transition: all 0.5s ease-in-out;
     text-align: center;
-    background: url("https://source.unsplash.com/collection/2569191/800x600") center no-repeat;
+    background: url("./gfx/welcome.jpg") center no-repeat;
     background-size: cover;
 }
 
@@ -342,18 +342,20 @@ button:first-of-type {
 }
 
 #login-screen {
-    min-height: 100%;
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    grid-template-columns: 100%;
-    grid-gap: 20px;
     width: 440px;
+    max-width: 100%;
+}
+
+/* The login box sits in the modal, so it doesn't use the 900px page column */
+#login-screen .center-crop {
+    width: auto;
+    margin: 0;
 }
 
 #login-screen h1 {
     font: bolder 98px 'Montserrat';
     margin: 0;
-    background: url("https://source.unsplash.com/collection/2569191/800x600") center;
+    background: url("./gfx/welcome.jpg") center;
     background-size: contain;
     background-clip: text;
     -webkit-background-clip: text;
@@ -379,24 +381,42 @@ button:first-of-type {
     background-color: rgb(0, 106, 102);
 }
 
+/* Username on the first row; password and the button on the second; notes underneath */
 .login-form {
-    width: 440px;
-    display: block;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
     margin: 0;
-    float: left;
+    box-sizing: border-box;
 }
 
 .login-form input {
-    position: relative;
-    float: left;
-    clear: both;
-    margin-bottom: 10px;
+    float: none;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    grid-column: 1;
 }
 
 .login-form button {
-    position: relative;
-    float: left;
-    clear: none;
+    float: none;
+    width: auto;
+    min-width: 120px;
+    margin: 0;
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.login-form .login-note,
+.login-form .error {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+#login-screen > .center-crop > div > .login-note {
+    background: #fff;
+    padding: 20px;
+    margin: 0;
 }
 
 #categories-screen {
@@ -413,6 +433,7 @@ button:first-of-type {
 #user-info-edit-screen img {
     width: 250px;
     height: 250px;
+    object-fit: cover; /* fill the circle without squishing a non-square photo */
     float: left;
     border-radius: 200px;
     margin: 40px 0 0 40px;
@@ -445,3 +466,136 @@ button:first-of-type {
     align-self: flex-end;
 }
 
+
+/* ---- 2026 additions ---- */
+
+#admin-nav, #portfolio-nav {
+    margin: 0;
+    padding: 0;
+}
+
+/* Short messages, e.g. "This demo is read-only." */
+.notice {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: #d71d02;
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    max-width: 90vw;
+    text-align: center;
+}
+
+.error {
+    color: #d71d02;
+}
+
+.center-crop.loading {
+    padding: 40px 0;
+    text-align: center;
+    color: #777;
+}
+
+.demo-bar {
+    background-color: #d71d02;
+    color: #fff;
+    text-align: center;
+    font-size: 0.75em;
+    letter-spacing: 1pt;
+    text-transform: uppercase;
+    padding: 4px 10px;
+}
+
+#login-screen .tab.active {
+    background-color: #333;
+}
+
+.login-note {
+    font-size: 0.9em;
+    color: #555;
+}
+
+.demo-login {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.not-found {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.portfolio-form label {
+    cursor: pointer;
+}
+
+/* ---- Phones and small tablets (2026) ---- */
+@media (max-width: 940px) {
+    .center-crop {
+        width: auto;
+        max-width: 900px;
+        margin-left: 12px;
+        margin-right: 12px;
+    }
+
+    #admin-nav, #portfolio-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    #admin-nav li, #portfolio-nav li {
+        border-width: 8px;
+        letter-spacing: 1pt;
+    }
+}
+
+@media (max-width: 640px) {
+    form>div:last-child, .card>div,
+    form .form-fields,
+    #user-info-form,
+    #portfolio-contact-screen .card {
+        grid-template-columns: 100%;
+    }
+
+    input, select, option,
+    #user-info-form input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    #login-screen, .login-form, #categories-screen {
+        width: auto;
+        max-width: 440px;
+    }
+
+    #login-screen h1 {
+        font-size: 56px;
+    }
+
+    #user-info-edit-screen img,
+    #portfolio-contact-screen img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    #portfolio-category-screen img {
+        width: 100%;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .portflio-cols-3 {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 1fr;
+    }
+}

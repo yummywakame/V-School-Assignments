@@ -1,50 +1,21 @@
-const express = require('express')
-const morgan = require('morgan')
+require('dotenv').config({ quiet: true })
+
+const missing = ['MONGODB_URI', 'SECRET'].filter(name => !process.env[name])
+if (missing.length) {
+    console.error(`[!] Missing environment variables: ${missing.join(', ')}. Copy .env.example to .env and fill them in.`)
+    process.exit(1)
+}
+
 const mongoose = require('mongoose')
-const expressJwt = require("express-jwt");
-const path = require("path")
+const app = require('./app.js')
 
-const PORT = process.env.PORT || 7000;
+const PORT = process.env.PORT || 7000
 
-const app = express();
-require("dotenv").config();
+mongoose.connect(process.env.MONGODB_URI)
+    .then(() => console.log('[o] Connected to the database'))
+    .catch(err => {
+        console.error('[!] Database connection failed:', err.message)
+        process.exit(1)
+    })
 
-// Middlewares for every request
-app.use(express.json())
-app.use(morgan('dev'))
-app.use(express.static(path.join(__dirname, "client", "build")))
-
-app.use("/auth", require("./routes/auth"));
-
-// Make the app use the express-jwt authentication middleware on anything starting with "/api"
-app.use("/api", expressJwt({secret: process.env.SECRET}));
-
-// Middlewares for every request
-// Includes MONGODB_URI for Heroku deployment
-mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost:27017/attache", {useNewUrlParser: true}, () => {
-})
-
-// Routes
-app.use('/api/user/v1', require('./routes/userRoutes.js'))
-app.use('/api/category/v1', require('./routes/categoryRoutes.js'))
-app.use('/api/portfolio/v1', require('./routes/portfolioRoutes.js'))
-
-
-// Error handler
-app.use((err, req, res, next) => {
-    console.error(err);
-    if (err.name === "UnauthorizedError") {
-        // express-jwt gives the 401 status to the err object for us
-        res.status(err.status);
-    }    
-    return res.send({errMsg: err.message})
-})
-
-// For Heroku
-app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "client", "build", "index.html"));
-})
-
-// Server
-app.listen(PORT, () => {
-})
+app.listen(PORT, () => console.log(`[o] Attaché is running on port ${PORT}${process.env.APP_BASE ? ` at ${process.env.APP_BASE}` : ''}`))

@@ -1,81 +1,63 @@
 const express = require('express')
+const Category = require('../models/Category.js')
+const PortfolioItem = require('../models/PortfolioItem.js')
+const { validate } = require('./validation.js')
+const { canAccess, validId } = require('../middleware/auth.js')
+
 const categoryRouter = express.Router()
-const Category = require('../models/category.js')
+categoryRouter.param('_id', validId)
+categoryRouter.param('userid', validId)
 
-// GET ALL CATEGORIES FOR EVERY USER
-// for generating the portfolio's menu and the category dropdowns
-categoryRouter.get('/', (req, res) => {
-    Category.find((err, userCategories) => {
-        if (err) {
-            res.status(500)
-            return next(err)
-        }
-        return res.status(200).send(userCategories)
-    })
+// The logged-in user's categories
+categoryRouter.get('/', async (req, res, next) => {
+    try {
+        res.json(await Category.find({ userId: req.user._id }).lean())
+    } catch (err) { next(err) }
 })
 
-// GET ALL CATEGORIES FOR A SPECIFIC USER
-// for generating the portfolio's menu and the category dropdowns
-categoryRouter.get('/byuserid/:userid', (req, res) => {
-    Category.find({userId: req.params.userid}, (err, userCategories) => {
-        if (err) {
-            res.status(500)
-            return next(err)
-        }
-        return res.status(200).send(userCategories)
-    })
+// One user's categories (that user or an admin)
+categoryRouter.get('/byuserid/:userid', async (req, res, next) => {
+    try {
+        if (!canAccess(req, req.params.userid)) return res.status(403).json({ errMsg: 'Forbidden' })
+        res.json(await Category.find({ userId: req.params.userid }).lean())
+    } catch (err) { next(err) }
 })
 
-// Get one category object
-categoryRouter.get('/bycatid/:_id', (req, res) => {
-    Category.find({_id: req.params._id}, (err, userCategory) => {
-        if (err) {
-            res.status(500)
-            return next(err)
-        }
-        return res.status(200).send(userCategory)
-    })
+const loadCategory = async (req, res, next) => {
+    try {
+        const category = await Category.findById(req.params._id)
+        if (!category) return res.status(404).json({ errMsg: 'Not found.' })
+        if (!canAccess(req, category.userId)) return res.status(403).json({ errMsg: 'Forbidden' })
+        req.category = category
+        next()
+    } catch (err) { next(err) }
+}
+
+// Returns an array, as in 2019, so the client code keeps working
+categoryRouter.get('/bycatid/:_id', loadCategory, (req, res) => res.json([req.category]))
+
+// New categories always belong to the logged-in user, whatever the body says
+categoryRouter.post('/', validate('categoryCreate'), async (req, res, next) => {
+    try {
+        const category = await Category.create({ ...req.body, userId: req.user._id })
+        res.status(201).json(category)
+    } catch (err) { next(err) }
 })
 
-// CREATE NEW CATEGORY PER USER
-categoryRouter.post('/', (req, res, next) => {
-    const newCategory = new Category(req.body)
-    newCategory.userId = req.body.userId
-    newCategory.title = req.body.title
-    newCategory.save((err, newSavedCategory) => {
-        if(err){
-            res.status(500)
-            return next(err)
-        }
-        return res.status(201).send(newSavedCategory)
-    })
+categoryRouter.put('/:_id', loadCategory, validate('categoryUpdate'), async (req, res, next) => {
+    try {
+        req.category.set(req.body)
+        res.json(await req.category.save())
+    } catch (err) { next(err) }
 })
 
-// DELETE A CATEGORY
-categoryRouter.delete('/:_id', (req, res) => {
-    Category.findOneAndRemove({ _id: req.params._id }, (err, deletedCategory) => {
-        if (err) {
-            res.status(500)
-            return res.send(err)
-        }
-        // 202 allows for a response message, 204 deletes but has no message
-        return res.status(202).send(`Successfully deleted Category ${deletedCategory.title}`)
-    })
-})
-
-// EDIT A CATEGORY
-categoryRouter.put('/:_id', (req, res) => {
-    Category.findOneAndUpdate(
-        { _id: req.params._id },
-        req.body,
-        { new: true },
-        (err, updatedCategory) => {
-            if (err) {
-                res.status(500)
-                return res.send(err)
-            }
-            return res.status(201).send(updatedCategory)
-        })
+// Deleting a category also deletes its portfolio items
+categoryRouter.delete('/:_id', loadCategory, async (req, res, next) => {
+    try {
+        await PortfolioItem.deleteMany({ categoryId: req.category._id })
+        await req.category.deleteOne()
+        res.json({ success: true, _id: req.category._id })
+    } catch (err) { next(err) }
 })
 
 module.exports = categoryRouter

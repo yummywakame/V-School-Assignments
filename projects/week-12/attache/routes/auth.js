@@ -1,52 +1,59 @@
-const express = require("express")
-const authRouter = express.Router();
-const jwt = require("jsonwebtoken");
-const User = require('../models/user.js')
+const express = require('express')
+const { rateLimit } = require('express-rate-limit')
+const User = require('../models/User.js')
+const { validate } = require('./validation.js')
+const { signToken } = require('../middleware/auth.js')
 
-//post a new user to user collection (signing up)
-authRouter.post("/signup", (req, res, next) => {
-    // try to find a user with the provided username. (If it already exists, we want to tell them
-    // that the username is already taken.)
-    User.findOne({username: req.body.username.toLowerCase()}, (err, existingUser) => {
-        if (err) {
-            res.status(500);
-            return next(err);
-        }
-        // If the db doesn't return "null" it means there's already a user with that username.  Send the error object to the global error handler on your server file.
-        if (existingUser !== null) {
-            res.status(400);
-            return next(new Error("That username already exists!"));
-        }
-        // If the function reaches this point and hasn't returned already, we're safe
-        // to create the new user in the database.
-        const newUser = new User(req.body);
-        newUser.save((err, user) => {
-            if (err) {
-                res.status(500);
-                return next(err);
-            }
+const authRouter = express.Router()
 
-            // If the user signs up, we might as well give them a token right now
-            // So they don't then immediately have to log in as well
-            const token = jwt.sign(user.withoutPassword(), process.env.SECRET);
-            return res.status(201).send({success: true, user: user.withoutPassword(), token});
-        });
-    });
-});
-
-authRouter.post("/login", (req, res) => {
-    User.findOne({ username: req.body.username.toLowerCase() }, (err, user) => {
-        if (err) return res.status(500).send(err);
-        if (!user) {
-            return res.status(403).send({success: false, err: "Username or password are incorrect"})
-        }
-        user.checkPassword(req.body.password, (err, match) => {
-            if (err) return res.status(500).send(err);
-            if (!match) res.status(401).send({ success: false, message: "Username or password are incorrect" });
-            const token = jwt.sign(user.withoutPassword(), process.env.SECRET);
-            return res.status(200).send({ token: token, user: user.withoutPassword(), success: true })
-        });
-    });
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: { errMsg: 'Too many attempts. Please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: () => process.env.NODE_ENV === 'test'
 })
 
-module.exports = authRouter; 
+// Signup is open unless ALLOW_SIGNUP is false (a public read-only demo turns it off)
+const signupEnabled = () => process.env.ALLOW_SIGNUP !== 'false'
+const demoUsername = () => (process.env.DEMO_USERNAME || '').toLowerCase()
+// The demo login is public on purpose: the login form shows it, and the demo account can't change anything
+const demoPassword = () => process.env.DEMO_PASSWORD || 'attache-demo'
+
+// What the login page should offer, including the demo login to fill in
+authRouter.get('/config', (req, res) => {
+    const demo = demoUsername() ? { username: demoUsername(), password: demoPassword() } : null
+    res.json({ signupEnabled: signupEnabled(), demoEnabled: Boolean(demo), demo })
+})
+
+authRouter.post('/signup', authLimiter, (req, res, next) => {
+    if (!signupEnabled()) return res.status(403).json({ errMsg: 'Signup is turned off for this demo.' })
+    next()
+}, validate('signup'), async (req, res, next) => {
+    try {
+        if (await User.exists({ username: req.body.username })) {
+            return res.status(409).json({ errMsg: 'That username already exists!' })
+        }
+        const user = await new User({ username: req.body.username, password: req.body.password }).save()
+        return res.status(201).json({ user: user.withoutPassword(), token: signToken(user) })
+    } catch (err) {
+        if (err.code === 11000) return res.status(409).json({ errMsg: 'That username already exists!' })
+        next(err)
+    }
+})
+
+authRouter.post('/login', authLimiter, validate('login'), async (req, res, next) => {
+    try {
+        const user = await User.findOne({ username: req.body.username })
+        if (!user || !(await user.checkPassword(req.body.password))) {
+            return res.status(401).json({ errMsg: 'Username or password are incorrect' })
+        }
+        return res.json({ user: user.withoutPassword(), token: signToken(user) })
+    } catch (err) {
+        next(err)
+    }
+})
+
+module.exports = authRouter
+module.exports.demoPassword = demoPassword

@@ -6,7 +6,7 @@
     font: bolder 12vw 'Montserrat';
     text-align: center;
     margin: 0;
-    background: url("https://source.unsplash.com/collection/365720/800x600") center;
+    background: url("./gfx/bokeh.jpg") center;
     background-size: contain;
     margin: auto;
     margin-top: 100px;
@@ -32,7 +32,7 @@
 }
 
 .portflio-cols-3>div {
-    background: url("https://source.unsplash.com/random") center no-repeat;
+    background: none center no-repeat;
     background-size: cover;
     -webkit-filter: grayscale(100%);
     /* Chrome, Safari, Opera */
@@ -66,6 +66,7 @@
 #portfolio-contact-screen img {
     width: 250px;
     height: 250px;
+    object-fit: cover; /* fill the circle without squishing a non-square photo */
     float: left;
     border-radius: 200px;
     margin: 40px 0 0 40px;

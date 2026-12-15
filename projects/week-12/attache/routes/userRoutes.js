@@ -1,70 +1,78 @@
 const express = require('express')
+const { rateLimit } = require('express-rate-limit')
+const User = require('../models/User.js')
+const Category = require('../models/Category.js')
+const PortfolioItem = require('../models/PortfolioItem.js')
+const { validate } = require('./validation.js')
+const { requireAdmin, canAccess, validId } = require('../middleware/auth.js')
+
 const userRouter = express.Router()
-const User = require('../models/user.js')
+userRouter.param('_id', validId)
 
-// GET ALL
-userRouter.get('/', (req, res) => {
-    User.find((err, users) => {
-        // Always handle DB errors first
-        if (err) {
-            res.status(500)
-            return res.send(err)
-        }
-        // Send back response
-        return res.status(200).send(users)
-    })
+const passwordLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 10,
+    message: { errMsg: 'Too many attempts. Please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false,
+    skip: () => process.env.NODE_ENV === 'test'
 })
 
-// GET ONE
-userRouter.get('/:_id', (req, res) => {
-    // This {object} is our filtering criteria for what we are looking for
-    User.findOne({ _id: req.params._id }, (err, foundUser) => {
-        if (err) {
-            res.status(500)
-            return res.send(err)
-        }
-        return res.status(200).send(foundUser)
-    })
+const SAFE_FIELDS = '-password -__v'
+
+// Everyone, admins only
+userRouter.get('/', requireAdmin, async (req, res, next) => {
+    try {
+        res.json(await User.find().select(SAFE_FIELDS).lean())
+    } catch (err) { next(err) }
 })
 
-// Create a new User
-userRouter.post('/', (req, res, next) => {
-    const newUser = new User(req.body)
-    newUser.save((err, newSavedUser) => {
-        if(err){
-            res.status(500)
-            return next(err)
-        }
-        return res.status(201).send(newSavedUser)
-    })
+// Loads the user named in the URL, if the logged-in user may access it
+const loadUser = async (req, res, next) => {
+    try {
+        if (!canAccess(req, req.params._id)) return res.status(403).json({ errMsg: 'Forbidden' })
+        const user = await User.findById(req.params._id)
+        if (!user) return res.status(404).json({ errMsg: 'Not found.' })
+        req.target = user
+        next()
+    } catch (err) { next(err) }
+}
+
+userRouter.get('/:_id', loadUser, (req, res) => res.json(req.target.withoutPassword()))
+
+// Only the profile fields in validation.js are accepted; username, password and isAdmin can't be set here.
+userRouter.put('/:_id', loadUser, validate('userUpdate'), async (req, res, next) => {
+    try {
+        req.target.set(req.body)
+        await req.target.save()
+        res.json(req.target.withoutPassword())
+    } catch (err) { next(err) }
 })
 
-// DELETE ONE
-userRouter.delete('/:_id', (req, res) => {
-    User.findOneAndRemove({ _id: req.params._id }, (err, deletedUser) => {
-        if (err) {
-            res.status(500)
-            return res.send(err)
+// Password change: the owner only, with the current password. save() runs the hashing hook.
+userRouter.put('/:_id/password', passwordLimiter, validate('passwordChange'), async (req, res, next) => {
+    try {
+        if (req.params._id !== req.user._id) return res.status(403).json({ errMsg: 'Forbidden' })
+        const user = await User.findById(req.user._id)
+        if (!(await user.checkPassword(req.body.currentPassword))) {
+            // 400, not 401: the client treats 401 as an expired login
+            return res.status(400).json({ errMsg: 'Your current password is incorrect.' })
         }
-        // 202 allows for a response message, 204 deletes but has no message
-        return res.status(202).send(`Successfully deleted User with ID ${req.params._id}`)
-    })
+        user.password = req.body.newPassword
+        await user.save()
+        res.json({ success: true })
+    } catch (err) { next(err) }
 })
 
-// PUT
-userRouter.put('/:_id', (req, res) => {
-    console.log(req.body)
-    User.findOneAndUpdate(
-        { _id: req.params._id },
-        req.body,
-        { new: true },
-        (err, updatedUser) => {
-            if (err) {
-                res.status(500)
-                return res.send(err)
-            }
-            return res.status(201).send(updatedUser)
-        })
+// Deleting a user also deletes their categories and portfolio items
+userRouter.delete('/:_id', loadUser, async (req, res, next) => {
+    try {
+        const userId = req.target._id
+        await PortfolioItem.deleteMany({ userId })
+        await Category.deleteMany({ userId })
+        await req.target.deleteOne()
+        res.json({ success: true, _id: userId })
+    } catch (err) { next(err) }
 })
 
 module.exports = userRouter
