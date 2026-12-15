@@ -1,0 +1,12 @@
+# Demo photos
+
+All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplash License](https://unsplash.com/license). They were downloaded once, resized and compressed, and are served from this app, so they don't depend on Unsplash being reachable.
+
+| File | Unsplash image | Licence | Notes |
+|---|---|---|---|
+| architecture-1.jpg | [photo-1544015530-4099164314d3](https://images.unsplash.com/photo-1544015530-4099164314d3) | Unsplash License | Original 2019 demo photo |
+| portraits-1.jpg | [photo-1534954553104-88cb75be7648](https://images.unsplash.com/photo-1534954553104-88cb75be7648) | Unsplash License | Original 2019 demo photo |
+| portraits-2.jpg | [photo-1519011985187-444d62641929](https://images.unsplash.com/photo-1519011985187-444d62641929) | Unsplash License | Original 2019 demo photo |
+| travel-1.jpg | [photo-1494256463612-66a664fd17e8](https://images.unsplash.com/photo-1494256463612-66a664fd17e8) | Unsplash License | Original 2019 demo photo |
+
+Photographer names and the remaining photos (and the welcome and "Portfolio" backgrounds in `client/src/gfx/`) are still to be added.
