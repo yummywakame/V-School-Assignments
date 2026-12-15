@@ -22,24 +22,20 @@ const demoProfile = {
     address: '123 Example Street, Anytown',
     phone: '555-0123',
     email: 'jay@example.com',
-    imgUrl: 'images/demo/jay-camera.jpg'
+    imgUrl: ''
 }
 
+// The four photos from the 2019 demo, with their 2019 titles
 const portfolio = {
     Architecture: [
-        { title: 'Concrete', imgTitle: 'Looking up at a white concrete building', file: 'architecture-1.jpg', isFeatured: true },
-        { title: 'Spiral', imgTitle: 'A spiral staircase seen from above', file: 'architecture-2.jpg', isFeatured: false },
-        { title: 'Glass', imgTitle: 'Glass office towers against the sky', file: 'architecture-3.jpg', isFeatured: false }
+        { title: 'Concrete', imgTitle: 'Bottom View of White Concrete Building', file: 'architecture-1.jpg', isFeatured: true }
     ],
     Portraits: [
-        { title: 'Aged Beauty', imgTitle: 'Black and white portrait of an older woman', file: 'portraits-1.jpg', isFeatured: false },
-        { title: 'Headwrap', imgTitle: 'Side portrait of a woman in a patterned headwrap', file: 'portraits-2.jpg', isFeatured: true },
-        { title: 'Window Light', imgTitle: 'A man by a window in soft light', file: 'portraits-3.jpg', isFeatured: false }
+        { title: 'Aged Beauty', imgTitle: 'Aged Beauty', file: 'portraits-1.jpg', isFeatured: false },
+        { title: 'African Queen', imgTitle: 'African Queen', file: 'portraits-2.jpg', isFeatured: true }
     ],
     Travel: [
-        { title: 'Winding Road', imgTitle: 'A winding road through a forest, from above', file: 'travel-1.jpg', isFeatured: true },
-        { title: 'Harbour', imgTitle: 'Boats in a small harbour', file: 'travel-2.jpg', isFeatured: false },
-        { title: 'Desert', imgTitle: 'Sand dunes at sunset', file: 'travel-3.jpg', isFeatured: false }
+        { title: 'Winding Road', imgTitle: 'Winding Road', file: 'travel-1.jpg', isFeatured: true }
     ]
 }
 

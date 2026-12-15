@@ -9,6 +9,6 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | portraits-2.jpg | [photo-1519011985187-444d62641929](https://images.unsplash.com/photo-1519011985187-444d62641929) | Unsplash License | Original 2019 demo photo |
 | travel-1.jpg | [photo-1494256463612-66a664fd17e8](https://images.unsplash.com/photo-1494256463612-66a664fd17e8) | Unsplash License | Original 2019 demo photo |
 | ../../../src/gfx/welcome.jpg | From collection [2569191](https://unsplash.com/collections/2569191) | Unsplash License | Original 2019 welcome and login background |
-| ../../../src/gfx/bokeh.jpg | [Bara Buri](https://unsplash.com/photos/a-blurry-photo-of-a-city-at-night-myr5ooXeotw) | Unsplash License | "Portfolio" cutout background (replaces the 2019 random pick) |
+| ../../../src/gfx/bokeh.jpg | [Barbie Singer](https://unsplash.com/photos/uNpx3KS6P-4) | Unsplash License | "Portfolio" cutout background (replaces the 2019 random pick) |
 
-Photographer names and the remaining photos are still to be added.
+Photographer names for the 2019 photos are still to be added.
