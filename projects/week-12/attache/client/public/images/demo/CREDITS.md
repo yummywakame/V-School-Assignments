@@ -21,7 +21,7 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | portraits-3.avif | [Unsplash](https://unsplash.com/photos/a-woman-with-an-afro-is-looking-at-the-camera-xmSWVeGEnJw) | Unsplash License | Added in 2026, chosen by Olivia |
 | portraits-4.avif | [Unsplash](https://unsplash.com/photos/mature-confident-businesswoman-in-smart-red-blouse-and-beige-pants-holding-notebook-and-pencil-while-standing-in-office-environment-z1ag2m3KXP8) | Unsplash License | Added in 2026, chosen by Olivia |
 | portraits-5.avif | [Unsplash](https://unsplash.com/photos/woman-in-black-scoop-neck-shirt-CGKYNN3uuVo) | Unsplash License | Added in 2026, chosen by Olivia |
-| portraits-6.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
+| portraits-6.avif | [Unsplash](https://unsplash.com/photos/selective-focus-photography-of-woman-with-brown-wooden-wall-background-K_b41GaWC5Y) | Unsplash License | Added in 2026, chosen by Olivia |
 | travel-2.avif | [Unsplash](https://unsplash.com/photos/airplane-on-sky-during-golden-hour-M0AWNxnLaMw) | Unsplash License | Added in 2026, chosen by Olivia |
 | travel-3.avif | [Unsplash](https://unsplash.com/photos/an-aerial-view-of-a-beach-with-boats-in-the-water-bS6bgSp1f64) | Unsplash License | Added in 2026, chosen by Olivia |
 | travel-4.avif | [Unsplash](https://unsplash.com/photos/a-man-walking-down-a-walkway-with-a-suitcase-CSZNjQj59Co) | Unsplash License | Added in 2026, chosen by Olivia |
