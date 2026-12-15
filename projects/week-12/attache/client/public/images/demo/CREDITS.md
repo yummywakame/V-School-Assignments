@@ -11,7 +11,7 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | ../../../src/gfx/welcome.jpg | From collection [2569191](https://unsplash.com/collections/2569191) | Unsplash License | Original 2019 welcome and login background |
 | ../../../src/gfx/bokeh.jpg | [Barbie Singer](https://unsplash.com/photos/uNpx3KS6P-4) | Unsplash License | "Portfolio" cutout background (replaces the 2019 random pick) |
 | jay-camera.jpg | [GN Group](https://unsplash.com/photos/bald-man-holds-camera-taking-a-picture-WroEwJ-0xms) | Unsplash License | Jay Bloggs' profile photo |
-| architecture-2.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
+| architecture-2.avif | [Unsplash](https://unsplash.com/photos/low-angle-photography-of-gray-building-at-daytime-Sc5RKXLBjGg) | Unsplash License | Added in 2026, chosen by Olivia |
 | architecture-3.avif | [Unsplash](https://unsplash.com/photos/modern-wooden-buildings-against-a-clear-blue-sky-npTlea_bqls) | Unsplash License | Added in 2026, chosen by Olivia |
 | architecture-4.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
 | architecture-5.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
@@ -28,7 +28,7 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | travel-5.avif | [Unsplash](https://unsplash.com/photos/santorini-greece-XGKaRnWjv1c) | Unsplash License | Added in 2026, chosen by Olivia |
 | travel-6.avif | [Unsplash](https://unsplash.com/photos/brown-wooden-bridge-over-blue-sea-under-blue-sky-during-daytime-Fn27DlI8bZ8) | Unsplash License | Added in 2026, chosen by Olivia |
 
-Other architecture photos Olivia chose (not yet matched to a file): [low-angle-photography-of-gray-building-at-daytime-Sc5RKXLBjGg](https://unsplash.com/photos/low-angle-photography-of-gray-building-at-daytime-Sc5RKXLBjGg), [axel-towers-architecture-in-copenhagen-K67sBVqLLuw](https://unsplash.com/photos/axel-towers-architecture-in-copenhagen-K67sBVqLLuw), [white-concrete-building-during-daytime-ACt8ycSzpdE](https://unsplash.com/photos/white-concrete-building-during-daytime-ACt8ycSzpdE).
+Other architecture photos Olivia chose (not yet matched to a file): [axel-towers-architecture-in-copenhagen-K67sBVqLLuw](https://unsplash.com/photos/axel-towers-architecture-in-copenhagen-K67sBVqLLuw), [white-concrete-building-during-daytime-ACt8ycSzpdE](https://unsplash.com/photos/white-concrete-building-during-daytime-ACt8ycSzpdE).
 
 
 Photographer names for the 2019 photos are still to be added.
