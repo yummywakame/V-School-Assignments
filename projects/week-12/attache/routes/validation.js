@@ -4,7 +4,9 @@ const Joi = require('joi')
 
 // Usernames end up in public addresses (/:username), so keep them URL-safe.
 const username = Joi.string().trim().lowercase().pattern(/^[a-z0-9][a-z0-9_-]{2,29}$/)
-    .messages({ 'string.pattern.base': 'Usernames are 3 to 30 letters, numbers, - or _.' })
+    // Names the app itself uses in its addresses
+    .invalid('api', 'auth', 'public', 'assets', 'images', 'admin')
+    .messages({ 'string.pattern.base': 'Usernames are 3 to 30 letters, numbers, - or _.', 'any.invalid': 'That username is not available.' })
 
 const password = Joi.string().min(8).max(128)
 

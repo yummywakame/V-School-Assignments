@@ -329,7 +329,7 @@ button:first-of-type {
     background-position: center;
     transition: all 0.5s ease-in-out;
     text-align: center;
-    background: url("https://source.unsplash.com/collection/2569191/800x600") center no-repeat;
+    background: url("./gfx/welcome.jpg") center no-repeat;
     background-size: cover;
 }
 
@@ -353,7 +353,7 @@ button:first-of-type {
 #login-screen h1 {
     font: bolder 98px 'Montserrat';
     margin: 0;
-    background: url("https://source.unsplash.com/collection/2569191/800x600") center;
+    background: url("./gfx/welcome.jpg") center;
     background-size: contain;
     background-clip: text;
     -webkit-background-clip: text;
@@ -445,3 +445,60 @@ button:first-of-type {
     align-self: flex-end;
 }
 
+
+/* ---- 2026 additions ---- */
+
+#admin-nav, #portfolio-nav {
+    margin: 0;
+    padding: 0;
+}
+
+/* Short messages, e.g. "This demo is read-only." */
+.notice {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    background: #d71d02;
+    color: white;
+    padding: 10px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    max-width: 90vw;
+    text-align: center;
+}
+
+.error {
+    color: #d71d02;
+}
+
+#admin-nav .demo-badge {
+    color: #d71d02;
+    letter-spacing: 1pt;
+    font-size: 0.8em;
+    align-self: center;
+    text-transform: uppercase;
+}
+
+#login-screen .tab.active {
+    background-color: #333;
+}
+
+.login-note {
+    font-size: 0.9em;
+    color: #555;
+}
+
+.demo-login {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.not-found {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.portfolio-form label {
+    cursor: pointer;
+}

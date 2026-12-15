@@ -37,6 +37,7 @@ describe('signup and login', () => {
     it('refuses duplicate and unsafe usernames, short passwords and extra fields', async () => {
         assert.equal((await api().post('/auth/signup').send({ username: 'ALICE', password: 'correct-horse' })).status, 409)
         assert.equal((await api().post('/auth/signup').send({ username: '../x', password: 'correct-horse' })).status, 400)
+        assert.equal((await api().post('/auth/signup').send({ username: 'api', password: 'correct-horse' })).status, 400)
         assert.equal((await api().post('/auth/signup').send({ username: 'shorty', password: 'short' })).status, 400)
         const res = await api().post('/auth/signup').send({ username: 'mallory', password: 'correct-horse', isAdmin: true, isDemo: true })
         assert.equal(res.status, 201)
