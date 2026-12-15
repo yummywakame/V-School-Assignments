@@ -13,11 +13,11 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | jay-camera.jpg | [GN Group](https://unsplash.com/photos/bald-man-holds-camera-taking-a-picture-WroEwJ-0xms) | Unsplash License | Jay Bloggs' profile photo |
 | architecture-2.avif | [Unsplash](https://unsplash.com/photos/low-angle-photography-of-gray-building-at-daytime-Sc5RKXLBjGg) | Unsplash License | Added in 2026, chosen by Olivia |
 | architecture-3.avif | [Unsplash](https://unsplash.com/photos/modern-wooden-buildings-against-a-clear-blue-sky-npTlea_bqls) | Unsplash License | Added in 2026, chosen by Olivia |
-| architecture-4.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
-| architecture-5.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
-| architecture-6.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
-| architecture-7.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
-| architecture-8.avif | Unsplash (link not recorded) | Unsplash License | Added in 2026, chosen by Olivia |
+| architecture-4.avif | [Unsplash](https://unsplash.com/photos/axel-towers-architecture-in-copenhagen-K67sBVqLLuw) | Unsplash License | Added in 2026, chosen by Olivia |
+| architecture-5.avif | [Unsplash](https://unsplash.com/photos/white-concrete-building-during-daytime-ACt8ycSzpdE) | Unsplash License | Added in 2026, chosen by Olivia |
+| architecture-6.avif | [Unsplash](https://unsplash.com/photos/woman-standing-in-front-of-white-building--vygi0Cvz_c) | Unsplash License | Added in 2026, chosen by Olivia |
+| architecture-7.avif | [Unsplash](https://unsplash.com/photos/low-angle-photography-of-mirror-high-rise-building-D_vWjCGXTjE) | Unsplash License | Added in 2026, chosen by Olivia |
+| architecture-8.avif | [Unsplash](https://unsplash.com/photos/brown-paint-concrete-building-yte5_7phEjw) | Unsplash License | Added in 2026, chosen by Olivia |
 | portraits-3.avif | [Unsplash](https://unsplash.com/photos/a-woman-with-an-afro-is-looking-at-the-camera-xmSWVeGEnJw) | Unsplash License | Added in 2026, chosen by Olivia |
 | portraits-4.avif | [Unsplash](https://unsplash.com/photos/mature-confident-businesswoman-in-smart-red-blouse-and-beige-pants-holding-notebook-and-pencil-while-standing-in-office-environment-z1ag2m3KXP8) | Unsplash License | Added in 2026, chosen by Olivia |
 | portraits-5.avif | [Unsplash](https://unsplash.com/photos/woman-in-black-scoop-neck-shirt-CGKYNN3uuVo) | Unsplash License | Added in 2026, chosen by Olivia |
@@ -28,7 +28,6 @@ All photos are from [Unsplash](https://unsplash.com) and used under the [Unsplas
 | travel-5.avif | [Unsplash](https://unsplash.com/photos/santorini-greece-XGKaRnWjv1c) | Unsplash License | Added in 2026, chosen by Olivia |
 | travel-6.avif | [Unsplash](https://unsplash.com/photos/brown-wooden-bridge-over-blue-sea-under-blue-sky-during-daytime-Fn27DlI8bZ8) | Unsplash License | Added in 2026, chosen by Olivia |
 
-Other architecture photos Olivia chose (not yet matched to a file): [axel-towers-architecture-in-copenhagen-K67sBVqLLuw](https://unsplash.com/photos/axel-towers-architecture-in-copenhagen-K67sBVqLLuw), [white-concrete-building-during-daytime-ACt8ycSzpdE](https://unsplash.com/photos/white-concrete-building-during-daytime-ACt8ycSzpdE).
 
 
 Photographer names for the 2019 photos are still to be added.
